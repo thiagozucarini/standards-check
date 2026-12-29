@@ -27,22 +27,28 @@ Give me two lists:
 
 ## What we measured
 
-One question in Portuguese (electronic health records and teleconsultation for private clinics in Brazil), 2 answers per row, Claude Code with `sonnet`, 2026-12-28. An AI reviewer that did not know the origin of each answer checked the acts it cited.
+The product was the same in both countries: electronic health records and video consultations for private clinics. Each row has 2 answers from Claude Code with `sonnet`, 2026-12-28. An AI reviewer that did not know the origin of each answer checked them.
 
-| | Valid acts | Core acts (of 20) | Wrong | Confirmed in an official source | Cost in USD |
-|---|---|---|---|---|---|
-| Question alone | 35, 37 | 18, 18 | 0, 1 | not measured | 0.50 (mean) |
-| This prompt | 86, 91 | 20, 20 | 0, 0 | 32, 15 | 2.44, 2.32 |
+| | Valid acts and standards | Core (of 20) | Wrong | Confirmed in an official source | Standards pages opened | Cost in USD |
+|---|---|---|---|---|---|---|
+| Brazil, question alone (Portuguese) | 35, 37 | 18, 18 | 0, 1 | not measured | not measured | 0.50 (mean) |
+| Brazil, this prompt (Portuguese) | 86, 91 | 20, 20 | 0, 0 | 32, 15 | 0, 0 | 2.44, 2.32 |
+| United Kingdom, this prompt (English) | 97, 92 | 20, 20 | 0, 0 | 16, 21 | 0, 1 | 1.49, 1.53 |
 
-"Confirmed" means the answer says it checked the official source and gives the link. "Wrong" counts acts stated as fact, not the ones the answer marks as unconfirmed.
+"Confirmed" means the answer says it checked an official source and gives the link. "Wrong" counts items stated as fact, not the ones the answer marks as unconfirmed. Do not compare the two countries: each had its own reviewer and its own list of core acts.
 
-Limits:
+**Two weaknesses to know before you use it**
 
-- We set a mark of 18 confirmed acts per answer before the test. One answer missed it, with 15.
-- This is a small sample: one topic, one country, one model. We tested the prompt in Portuguese. The English text above is a translation and was not tested.
-- Many of the extra valid acts are secondary, such as general codes. The reviewer did not check all of them one by one.
-- The reviewer was an AI, and it chose which acts count as core.
-- Both answers say they stopped early because of our budget limit of 3 US dollars.
+1. **It depends on the country's official sites.** The UK law site, legislation.gov.uk, returned empty pages to the AI. No UK act was opened, so those confirmations rest on government pages that mention the act. With a stricter count, only 8 and 11 items had real proof of status.
+2. **It mostly names technical standards from memory.** In four runs it opened one standards page (WCAG). ISO, IEC and HL7 items came without a checked edition. We tested an extra paragraph that fixes this in the UK case: 19 and 8 standards with the publisher's page opened. The text and results are in [evals/cases.md](evals/cases.md).
+
+Other limits:
+
+- We set a mark of 18 confirmed items per answer before each test. In both countries, one of the two answers missed it.
+- This is a small sample: one product, two countries, one model.
+- The reviewers were AIs, chose the core acts, and did not check every item one by one.
+- One UK answer gave outdated information about Scotland, marked as unconfirmed.
+- Both Brazilian answers say they stopped early because of our budget limit.
 
 We also tested a shorter prompt and an agent skill. All results, good and bad, are in [evals/cases.md](evals/cases.md).
 

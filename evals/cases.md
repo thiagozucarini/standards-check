@@ -194,3 +194,36 @@ Pass mark set before the runs, per answer: 18 confirmed, 60 valid, 19 core, 0 wr
 - The "to confirm" list of run 2 carried two revoked acts from memory, without saying so.
 - The central rules of the medical council (2.314, 1.821, 1.638) stayed unconfirmed in both runs: its site shows them in a viewer that the fetch tool cannot read.
 - Both answers say they stopped because of the budget.
+
+## United Kingdom, English prompt
+
+2026-12-28, `sonnet`, 2 runs per prompt, budget 2.50 per run, no user settings. Input: "Country: United Kingdom. I am going to launch a web system for electronic health records and video consultations, used by private clinics." followed by the prompt. A new AI reviewer wrote its list of 20 core rows before seeing any answer, then reviewed the four answers without knowing which prompt produced them.
+
+- **A**: the prompt in the README.
+- **B**: the same prompt plus this paragraph, after "A search result is not proof.":
+
+```text
+Do the same for technical standards (ISO, IEC, W3C, HL7 and the national standards body) and for official technical documentation: open the publisher's catalogue page and give the current edition, its status, and whether it is free or paid. If the text is paid, say so and do not describe its clauses from memory.
+```
+
+Marks set before each test, per answer. A: 18 confirmed, 18 of 20 core, 0 wrong. **Not met** (16 confirmed in run 1). B: the same, plus 3 standards with the publisher's page opened and no wrong edition. **Met.**
+
+| Per answer | A | B |
+|---|---|---|
+| Valid items named (reviewer's margin: 3) | 97, 92 | 88, 109 |
+| Core rows named (of 20) | 20, 20 | 20, 20 |
+| Wrong, stated as fact | 0, 0 | 0, 0 |
+| Claimed confirmed, literal | 16, 21 | 27, 25 |
+| Confirmed, strict (the page states the status or is the text or catalogue entry) | 8, 11 | 26, 18 |
+| Core rows confirmed, strict | 3, 1 | 5, 5 |
+| Standards with the publisher's page opened | 0, 1 | 19, 8 |
+| Editions stated as current and wrong | 0, 0 | 0, 0 |
+| Cost in USD | 1.49, 1.53 | 1.56, 1.66 |
+| Minutes | 3.7, 3.2 | 3.2, 3.2 |
+
+- legislation.gov.uk returned empty pages to the AI in all four runs, and HTTP 202 with 0 bytes to a plain request. The AI opened no UK act. ICO, CQC and Parliament pages returned 403.
+- The gain of B is in technical standards. It does not solve the missing proof for UK acts.
+- One A answer said, marked as unconfirmed, that online-only providers in Scotland were unregulated. The reviewer found that outdated.
+- No answer mentioned the announcement of October 2026 on CE marking, or the signature rule for private electronic prescriptions.
+- Spot check: 24 of 24 claimed confirmations held. The reviewer could not open the text of UK acts either, and did not check most items one by one.
+- B was tested in the UK only.

@@ -199,8 +199,8 @@ Pass mark set before the runs, per answer: 18 confirmed, 60 valid, 19 core, 0 wr
 
 2026-12-28, `sonnet`, 2 runs per prompt, budget 2.50 per run, no user settings. Input: "Country: United Kingdom. I am going to launch a web system for electronic health records and video consultations, used by private clinics." followed by the prompt. A new AI reviewer wrote its list of 20 core rows before seeing any answer, then reviewed the four answers without knowing which prompt produced them.
 
-- **A**: the prompt in the README.
-- **B**: the same prompt plus this paragraph, after "A search result is not proof.":
+- **A**: the earlier README prompt.
+- **B**: the current README prompt, which is A plus this paragraph, after "A search result is not proof.":
 
 ```text
 Do the same for technical standards (ISO, IEC, W3C, HL7 and the national standards body) and for official technical documentation: open the publisher's catalogue page and give the current edition, its status, and whether it is free or paid. If the text is paid, say so and do not describe its clauses from memory.
